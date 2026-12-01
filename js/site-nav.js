@@ -59,20 +59,49 @@ function initSmartHeader() {
   updateHeader();
 }
 
-/* 2. Accessible Desktop Dropdowns (Hover + Click + Keyboard) */
+/* 2. Accessible Desktop Dropdowns (Single Active Dropdown State: Hover + Click + Keyboard) */
 function initDesktopDropdowns() {
+  const navContainer = document.querySelector('.cinema-nav-links');
   const dropdownItems = Array.from(document.querySelectorAll('.nav-dropdown-item'));
+  const plainNavItems = Array.from(document.querySelectorAll('.cinema-nav-links > li:not(.nav-dropdown-item)'));
   if (!dropdownItems.length) return;
 
-  const closeAll = (exceptItem = null) => {
+  let activeItem = null;
+  let openMode = null; // 'hover' | 'click' | 'keyboard' | null
+
+  const setActiveDropdown = (nextItem, mode = null) => {
     dropdownItems.forEach((item) => {
-      if (item !== exceptItem) {
+      if (item !== nextItem) {
         item.classList.remove('is-open', 'is-pinned');
-        const trigger = item.querySelector('.dropdown-trigger');
-        trigger?.setAttribute('aria-expanded', 'false');
+        item.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
       }
     });
+
+    if (nextItem) {
+      nextItem.classList.add('is-open');
+      nextItem.classList.toggle('is-pinned', mode === 'click' || mode === 'keyboard');
+      nextItem.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'true');
+      activeItem = nextItem;
+      openMode = mode;
+    } else {
+      activeItem = null;
+      openMode = null;
+    }
   };
+
+  // Hovering plain top-level items (Home, Careers) immediately closes any open dropdown
+  plainNavItems.forEach((li) => {
+    li.addEventListener('mouseenter', () => {
+      setActiveDropdown(null);
+    });
+  });
+
+  // Leaving the entire navigation links area closes all open dropdowns
+  if (navContainer) {
+    navContainer.addEventListener('mouseleave', () => {
+      setActiveDropdown(null);
+    });
+  }
 
   dropdownItems.forEach((item) => {
     const trigger = item.querySelector('.dropdown-trigger');
@@ -81,49 +110,44 @@ function initDesktopDropdowns() {
 
     const menuLinks = Array.from(menu.querySelectorAll('a'));
 
+    // Hover switches strictly to this item (closing any previous dropdown immediately)
     item.addEventListener('mouseenter', () => {
-      closeAll(item);
-      item.classList.add('is-open');
-      trigger.setAttribute('aria-expanded', 'true');
+      setActiveDropdown(item, 'hover');
     });
 
     item.addEventListener('mouseleave', () => {
-      if (!item.classList.contains('is-pinned')) {
-        item.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
+      if (activeItem === item && openMode === 'hover') {
+        setActiveDropdown(null);
       }
     });
 
+    // Clicking a dropdown trigger: promotes hover-open to click-open, toggles closed on second click,
+    // or switches immediately from another open dropdown to this one.
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const willPin = !item.classList.contains('is-pinned');
-      closeAll(willPin ? item : null);
-      if (willPin) {
-        item.classList.add('is-open', 'is-pinned');
-        trigger.setAttribute('aria-expanded', 'true');
+
+      if (activeItem === item && openMode === 'click') {
+        setActiveDropdown(null);
       } else {
-        item.classList.remove('is-open', 'is-pinned');
-        trigger.setAttribute('aria-expanded', 'false');
+        setActiveDropdown(item, 'click');
       }
     });
 
     trigger.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        closeAll(item);
-        item.classList.add('is-open', 'is-pinned');
-        trigger.setAttribute('aria-expanded', 'true');
+        setActiveDropdown(item, 'keyboard');
         menuLinks[0]?.focus();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        const willPin = !item.classList.contains('is-pinned');
-        closeAll(willPin ? item : null);
-        item.classList.toggle('is-open', willPin);
-        item.classList.toggle('is-pinned', willPin);
-        trigger.setAttribute('aria-expanded', willPin ? 'true' : 'false');
+        if (activeItem === item && (openMode === 'click' || openMode === 'keyboard')) {
+          setActiveDropdown(null);
+        } else {
+          setActiveDropdown(item, 'keyboard');
+        }
       } else if (e.key === 'Escape') {
-        closeAll();
+        setActiveDropdown(null);
         trigger.focus();
       }
     });
@@ -143,33 +167,32 @@ function initDesktopDropdowns() {
           }
         } else if (e.key === 'Escape') {
           e.preventDefault();
-          closeAll();
+          setActiveDropdown(null);
           trigger.focus();
         }
       });
 
       link.addEventListener('click', () => {
-        closeAll();
+        setActiveDropdown(null);
       });
     });
 
     item.addEventListener('focusout', (e) => {
-      if (!item.contains(e.relatedTarget)) {
-        item.classList.remove('is-open', 'is-pinned');
-        trigger.setAttribute('aria-expanded', 'false');
+      if (activeItem === item && !item.contains(e.relatedTarget)) {
+        setActiveDropdown(null);
       }
     });
   });
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-dropdown-item')) {
-      closeAll();
+      setActiveDropdown(null);
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAll();
+      setActiveDropdown(null);
     }
   });
 }
@@ -255,17 +278,26 @@ function initFullScreenMobileMenu() {
   });
 }
 
-/* 4. Mobile Accordion Submenus */
+/* 4. Mobile Accordion Submenus (Single Active Accordion at a Time) */
 function initMobileAccordions() {
-  const accTriggers = document.querySelectorAll('.mobile-accordion-trigger');
-  accTriggers.forEach((btn) => {
+  const accordionItems = Array.from(document.querySelectorAll('.mobile-accordion-item'));
+  accordionItems.forEach((item) => {
+    const btn = item.querySelector('.mobile-accordion-trigger');
+    if (!btn) return;
+
     btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', () => {
-      const parent = btn.closest('.mobile-accordion-item');
-      if (!parent) return;
+      const willOpen = !item.classList.contains('active');
 
-      const willOpen = !parent.classList.contains('active');
-      parent.classList.toggle('active', willOpen);
+      // Close all other expanded accordions first
+      accordionItems.forEach((other) => {
+        if (other !== item) {
+          other.classList.remove('active');
+          other.querySelector('.mobile-accordion-trigger')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      item.classList.toggle('active', willOpen);
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
   });

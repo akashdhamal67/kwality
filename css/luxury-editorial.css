@@ -3586,18 +3586,16 @@ textarea.salon-input {
 }
 
 .dropdown-trigger svg {
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
   opacity: 0.72;
 }
 
-.nav-dropdown-item:hover .dropdown-trigger svg,
-.nav-dropdown-item:focus-within .dropdown-trigger svg,
 .nav-dropdown-item.is-open .dropdown-trigger svg {
   transform: rotate(180deg);
   opacity: 1;
 }
 
-/* Nav Dropdown Menus */
+/* Nav Dropdown Menus — strictly controlled by single-owner .is-open state */
 .nav-dropdown-menu {
   position: absolute;
   top: 100%;
@@ -3613,17 +3611,18 @@ textarea.salon-input {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  transform: translateY(8px);
+  transition: none;
   z-index: 1050;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-/* Hover bridge to eliminate cursor gap between nav trigger and dropdown */
+/* Hover bridge active ONLY when this dropdown is open */
 .nav-dropdown-menu::before {
   content: "";
+  display: none;
   position: absolute;
   top: -14px;
   left: 0;
@@ -3631,13 +3630,16 @@ textarea.salon-input {
   height: 14px;
 }
 
-.nav-dropdown-item:hover .nav-dropdown-menu,
-.nav-dropdown-item:focus-within .nav-dropdown-menu,
+.nav-dropdown-item.is-open .nav-dropdown-menu::before {
+  display: block;
+}
+
 .nav-dropdown-item.is-open .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .dropdown-link {
