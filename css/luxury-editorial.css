@@ -341,7 +341,7 @@ a {
   display: flex;
   align-items: center;
   list-style: none;
-  gap: 28px;
+  gap: 32px;
   margin: 0;
   padding: 0;
 }
@@ -636,33 +636,44 @@ a {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: center;
-  padding: 2.5rem 1.5rem 3rem;
-  text-align: center;
+  padding: 2rem 1.5rem 3rem;
+  text-align: left;
+  overflow-y: auto;
 }
 
 .mobile-links-nav {
   width: 100%;
+  max-width: 480px;
 }
 
 .mobile-nav-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
 }
 
+.mobile-nav-list > li:not(.mobile-accordion-item) {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .mobile-nav-anchor {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-size: 1.6rem;
   font-weight: 400;
   color: var(--white);
   text-transform: none;
   transition: color 0.25s ease, transform 0.25s ease;
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 0;
 }
 
 .mobile-nav-anchor:hover,
@@ -3330,8 +3341,8 @@ textarea.salon-input {
 
 .footer-nav-columns {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2vw;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 2rem 2.25vw;
 }
 
 .footer-col ul {
@@ -3459,6 +3470,8 @@ textarea.salon-input {
 
   .footer-nav-columns {
     grid-column: span 2;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem;
   }
 }
 
@@ -3559,15 +3572,6 @@ textarea.salon-input {
    ========================================================================== */
 
 /* Nav Dropdown Items */
-.cinema-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .nav-dropdown-item {
   position: relative;
   display: inline-flex;
@@ -3577,16 +3581,18 @@ textarea.salon-input {
 .dropdown-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
 }
 
 .dropdown-trigger svg {
-  transition: transform 0.25s ease;
-  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.72;
 }
 
-.nav-dropdown-item:hover .dropdown-trigger svg {
+.nav-dropdown-item:hover .dropdown-trigger svg,
+.nav-dropdown-item:focus-within .dropdown-trigger svg,
+.nav-dropdown-item.is-open .dropdown-trigger svg {
   transform: rotate(180deg);
   opacity: 1;
 }
@@ -3596,46 +3602,67 @@ textarea.salon-input {
   position: absolute;
   top: 100%;
   left: 0;
-  background: rgba(10, 26, 58, 0.96);
+  background: rgba(10, 26, 58, 0.97);
   border: 1px solid var(--blue-600);
   border-radius: 12px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 1.25rem 1rem;
-  min-width: 240px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(29, 73, 146, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 0.85rem;
+  min-width: 245px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 20px rgba(29, 73, 146, 0.35);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-  z-index: 100;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  z-index: 1050;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
-.nav-dropdown-item:hover .nav-dropdown-menu {
+/* Hover bridge to eliminate cursor gap between nav trigger and dropdown */
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav-dropdown-item:hover .nav-dropdown-menu,
+.nav-dropdown-item:focus-within .nav-dropdown-menu,
+.nav-dropdown-item.is-open .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(6px);
 }
 
 .dropdown-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--text-muted);
   text-decoration: none;
-  padding: 0.5rem 0.85rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+  padding: 0.55rem 0.85rem;
+  border-radius: 7px;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
   white-space: nowrap;
 }
 
-.dropdown-link:hover {
+.dropdown-link:hover,
+.dropdown-link:focus-visible,
+.dropdown-link.active-sub {
   background: var(--blue-600);
   color: var(--white);
-  padding-left: 1.1rem;
+  padding-left: 1.05rem;
+  outline: none;
 }
 
 .dropdown-link.highlight-sub {
@@ -3643,7 +3670,67 @@ textarea.salon-input {
   font-weight: 600;
 }
 
-/* Mega Dropdown for Products */
+/* Right-aligned dropdown for right-hand Contact item on narrower desktop widths */
+.nav-dropdown-menu.dropdown-align-right {
+  min-width: 265px;
+}
+
+/* Structured Brands Dropdown */
+.nav-dropdown-menu.brands-dropdown-menu {
+  min-width: 300px;
+  padding: 1rem;
+}
+
+.dropdown-menu-heading {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  padding: 0.25rem 0.85rem 0.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dropdown-meta-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky-400);
+  opacity: 0.85;
+}
+
+.dropdown-link:hover .dropdown-meta-tag,
+.dropdown-link.active-sub .dropdown-meta-tag {
+  color: var(--gold-light);
+  opacity: 1;
+}
+
+/* Scroll margin for fixed 72px header anchor jumps */
+.content-prose-body [id],
+.stage-section-anchor {
+  scroll-margin-top: 96px;
+}
+
+/* Stage Placeholder Notice & Scaffold Cards (using existing design tokens) */
+.stage-placeholder-notice {
+  background: rgba(16, 40, 90, 0.72);
+  border: 1px dashed var(--gold-400);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 2.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.stage-placeholder-notice strong {
+  color: var(--gold-400);
+  font-weight: 600;
+}
+
+/* Mega Dropdown for Legacy Support */
 .nav-dropdown-menu.mega-columns-menu {
   min-width: 680px;
   display: grid;
@@ -3689,6 +3776,14 @@ textarea.salon-input {
   padding: 1rem 0;
   cursor: pointer;
   text-align: left;
+}
+
+.mobile-accordion-trigger svg {
+  transition: transform 0.25s ease;
+}
+
+.mobile-accordion-item.active .mobile-accordion-trigger svg {
+  transform: rotate(180deg);
 }
 
 .mobile-accordion-panel {
