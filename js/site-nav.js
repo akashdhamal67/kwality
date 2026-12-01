@@ -321,17 +321,17 @@ function initActiveNavState() {
 
     if (currentPath === '/' && linkPath === '/') {
       anchor.classList.add('active');
-    } else if (currentPath.startsWith('/about/') && href.startsWith('/about/')) {
+    } else if (
+      currentPath.startsWith('/about/') &&
+      currentPath !== '/about/awards-certifications' &&
+      href.startsWith('/about/')
+    ) {
       anchor.classList.add('active');
     } else if (
       (currentPath.startsWith('/facility/') || currentPath === '/about/awards-certifications') &&
       href.startsWith('/facility/')
     ) {
-      if (currentPath === '/about/awards-certifications') {
-        if (href.startsWith('/facility/')) anchor.classList.add('active');
-      } else {
-        anchor.classList.add('active');
-      }
+      anchor.classList.add('active');
     } else if (currentPath.startsWith('/brands/') && href.startsWith('/brands/')) {
       anchor.classList.add('active');
     } else if (currentPath === '/careers' && linkPath === '/careers') {

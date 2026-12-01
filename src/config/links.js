@@ -9,9 +9,9 @@ const KWALITY_LINKS = {
   'site-home': { id: 'site-home', label: 'Home', route: '/', live: true },
 
   // About Us
-  'about-about': { id: 'about-about', label: 'About', route: '/about/company-profile', live: true },
-  'about-our-company': { id: 'about-our-company', label: 'Our Company', route: '/about/mission-vision', live: true },
-  'about-our-story': { id: 'about-our-story', label: 'Our Story', route: '/about/company-profile#milestones', live: true },
+  'about-about': { id: 'about-about', label: 'About', route: '/about/about', live: true },
+  'about-our-company': { id: 'about-our-company', label: 'Our Company', route: '/about/our-company', live: true },
+  'about-our-story': { id: 'about-our-story', label: 'Our Story', route: '/about/our-story', live: true },
   'about-leadership': { id: 'about-leadership', label: 'Leadership', route: '/about/leadership', live: true },
 
   // Existing Legacy About Subpages (Active on disk)
