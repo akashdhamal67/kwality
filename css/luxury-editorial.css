@@ -4513,6 +4513,81 @@ textarea.salon-input {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
   isolation: isolate;
+  --hero-img-opacity: 1;
+  --hero-img-filter: brightness(1.16) contrast(1.04) saturate(1.06);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.64) 0%, rgba(10, 26, 58, 0.40) 45%, rgba(10, 26, 58, 0.08) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.34) 0%, rgba(10, 26, 58, 0) 34%, rgba(6, 17, 40, 0.38) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.70) 0%, rgba(10, 26, 58, 0.50) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.36) 0%, rgba(6, 17, 40, 0.58) 100%);
+}
+
+/* Calibrated per-image brightness & scrim levels so every photo shows rich detail without sacrificing legibility */
+.about-subhero--tone-deep {
+  --hero-img-opacity: 1;
+  --hero-img-filter: brightness(1.28) contrast(1.05) saturate(1.06);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.50) 0%, rgba(10, 26, 58, 0.28) 44%, rgba(10, 26, 58, 0.02) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.28) 0%, rgba(10, 26, 58, 0) 35%, rgba(6, 17, 40, 0.32) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.62) 0%, rgba(10, 26, 58, 0.40) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.30) 0%, rgba(6, 17, 40, 0.52) 100%);
+}
+
+.about-subhero--tone-lowkey {
+  --hero-img-opacity: 1;
+  --hero-img-filter: brightness(1.22) contrast(1.04) saturate(1.07);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.58) 0%, rgba(10, 26, 58, 0.35) 44%, rgba(10, 26, 58, 0.04) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.30) 0%, rgba(10, 26, 58, 0) 35%, rgba(6, 17, 40, 0.36) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.66) 0%, rgba(10, 26, 58, 0.44) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.32) 0%, rgba(6, 17, 40, 0.56) 100%);
+}
+
+.about-subhero--tone-split {
+  --hero-img-opacity: 1;
+  --hero-img-filter: brightness(1.08) contrast(1.04) saturate(1.06);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.56) 0%, rgba(10, 26, 58, 0.34) 44%, rgba(10, 26, 58, 0.05) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.30) 0%, rgba(10, 26, 58, 0) 34%, rgba(6, 17, 40, 0.32) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.68) 0%, rgba(10, 26, 58, 0.48) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.34) 0%, rgba(6, 17, 40, 0.58) 100%);
+}
+
+.about-subhero--tone-midbright {
+  --hero-img-opacity: 1;
+  --hero-img-filter: brightness(1.14) contrast(1.03) saturate(1.06);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.68) 0%, rgba(10, 26, 58, 0.46) 46%, rgba(10, 26, 58, 0.10) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.36) 0%, rgba(10, 26, 58, 0) 34%, rgba(6, 17, 40, 0.40) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.72) 0%, rgba(10, 26, 58, 0.52) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.38) 0%, rgba(6, 17, 40, 0.62) 100%);
+}
+
+.about-subhero--tone-careers {
+  --hero-img-opacity: 0.96;
+  --hero-img-filter: brightness(1.09) contrast(1.03) saturate(1.05);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.70) 0%, rgba(10, 26, 58, 0.48) 46%, rgba(10, 26, 58, 0.12) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.36) 0%, rgba(10, 26, 58, 0) 34%, rgba(6, 17, 40, 0.40) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.74) 0%, rgba(10, 26, 58, 0.54) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.38) 0%, rgba(6, 17, 40, 0.62) 100%);
+}
+
+.about-subhero--tone-event {
+  --hero-img-opacity: 0.94;
+  --hero-img-filter: brightness(1.06) contrast(1.03) saturate(1.05);
+  --hero-scrim-desktop:
+    linear-gradient(98deg, rgba(6, 17, 40, 0.78) 0%, rgba(10, 26, 58, 0.62) 48%, rgba(10, 26, 58, 0.14) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.40) 0%, rgba(10, 26, 58, 0) 34%, rgba(6, 17, 40, 0.44) 100%);
+  --hero-scrim-mobile:
+    linear-gradient(105deg, rgba(6, 17, 40, 0.78) 0%, rgba(10, 26, 58, 0.62) 100%),
+    linear-gradient(180deg, rgba(6, 17, 40, 0.40) 0%, rgba(6, 17, 40, 0.66) 100%);
 }
 
 .about-subhero-bg {
@@ -4528,12 +4603,12 @@ textarea.salon-input {
   height: 100%;
   object-fit: cover;
   object-position: 62% center;
-  opacity: 0.78;
+  opacity: var(--hero-img-opacity);
+  filter: var(--hero-img-filter);
 }
 
 .about-subhero-bg--event img {
   object-position: center 32%;
-  opacity: 0.62;
 }
 
 .about-subhero::after {
@@ -4541,9 +4616,7 @@ textarea.salon-input {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(100deg, rgba(6, 17, 40, 0.90) 0%, rgba(10, 26, 58, 0.76) 46%, rgba(10, 26, 58, 0.34) 100%),
-    linear-gradient(180deg, rgba(6, 17, 40, 0.65) 0%, rgba(10, 26, 58, 0.16) 36%, rgba(6, 17, 40, 0.72) 100%);
+  background: var(--hero-scrim-desktop);
   pointer-events: none;
 }
 
@@ -4554,7 +4627,7 @@ textarea.salon-input {
 
 .about-subhero .page-hero-breadcrumb {
   margin-bottom: 14px;
-  text-shadow: 0 2px 10px rgba(4, 12, 30, 0.6);
+  text-shadow: 0 2px 12px rgba(4, 12, 30, 0.75);
 }
 
 .about-subhero-kicker {
@@ -4566,7 +4639,7 @@ textarea.salon-input {
   text-transform: uppercase;
   color: var(--gold-400);
   margin-bottom: 10px;
-  text-shadow: 0 2px 10px rgba(4, 12, 30, 0.65);
+  text-shadow: 0 2px 12px rgba(4, 12, 30, 0.78);
 }
 
 .about-subhero-title {
@@ -4577,17 +4650,17 @@ textarea.salon-input {
   color: var(--white);
   margin: 0 0 14px;
   letter-spacing: -0.01em;
-  text-shadow: 0 4px 20px rgba(4, 12, 30, 0.6);
+  text-shadow: 0 3px 22px rgba(4, 12, 30, 0.76);
 }
 
 .about-subhero-lead {
   font-family: var(--font-sans);
   font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   max-width: 720px;
   margin: 0 0 28px;
-  text-shadow: 0 2px 14px rgba(4, 12, 30, 0.65);
+  text-shadow: 0 2px 16px rgba(4, 12, 30, 0.78);
 }
 
 .about-subnav-pills {
@@ -4618,9 +4691,7 @@ textarea.salon-input {
 
 @media (max-width: 900px) {
   .about-subhero::after {
-    background:
-      linear-gradient(100deg, rgba(6, 17, 40, 0.88) 0%, rgba(10, 26, 58, 0.74) 100%),
-      linear-gradient(180deg, rgba(6, 17, 40, 0.68) 0%, rgba(6, 17, 40, 0.82) 100%);
+    background: var(--hero-scrim-mobile);
   }
 }
 
