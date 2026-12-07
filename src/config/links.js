@@ -31,6 +31,7 @@ const KWALITY_LINKS = {
   'facility-certifications': { id: 'facility-certifications', label: 'Certifications', route: '/about/awards-certifications', live: true },
 
   // Brands
+  'site-brands': { id: 'site-brands', label: 'Brands', route: '/brands', live: true },
   'brand-kwality': { id: 'brand-kwality', label: 'Kwality', route: '/brands/kwality', live: true },
   'brand-hersheys-reeses': { id: 'brand-hersheys-reeses', label: "HERSHEY'S & REESE'S", route: '/brands/hersheys-reeses', live: true },
   'brand-del-monte': { id: 'brand-del-monte', label: 'Del Monte', route: '/brands/del-monte', live: true },

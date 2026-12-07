@@ -332,7 +332,10 @@ function initActiveNavState() {
       href.startsWith('/facility/')
     ) {
       anchor.classList.add('active');
-    } else if (currentPath.startsWith('/brands/') && href.startsWith('/brands/')) {
+    } else if (
+      (currentPath === '/brands' || currentPath.startsWith('/brands/')) &&
+      (linkPath === '/brands' || linkPath.startsWith('/brands/'))
+    ) {
       anchor.classList.add('active');
     } else if (currentPath === '/careers' && linkPath === '/careers') {
       anchor.classList.add('active');
