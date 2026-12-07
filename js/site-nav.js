@@ -276,6 +276,13 @@ function initFullScreenMobileMenu() {
       closeMenu();
     });
   });
+
+  // Automatically reset drawer and body scroll lock when resizing up to desktop nav
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1140 && menu.classList.contains('is-open')) {
+      closeMenu();
+    }
+  });
 }
 
 /* 4. Mobile Accordion Submenus (Single Active Accordion at a Time) */
@@ -344,11 +351,23 @@ function initActiveNavState() {
     }
   });
 
-  // Highlight matching dropdown child links
+  // Highlight matching dropdown child links & active mobile menu links
   document.querySelectorAll('.nav-dropdown-menu .dropdown-link').forEach((dLink) => {
     const dPath = normalizePath(dLink.getAttribute('href') || '');
     if (dPath === currentPath) {
       dLink.classList.add('active-sub');
+    }
+  });
+
+  document.querySelectorAll('#mobile-overlay-menu .mobile-nav-anchor, #mobile-overlay-menu .mobile-accordion-panel a').forEach((mLink) => {
+    const rawHref = mLink.getAttribute('href') || '';
+    if (rawHref.startsWith('#') || rawHref.startsWith('tel:') || rawHref.startsWith('mailto:')) return;
+    const mPath = normalizePath(rawHref);
+    if (mPath === currentPath) {
+      mLink.classList.add('active-sub');
+      if (mLink.classList.contains('mobile-nav-anchor')) {
+        mLink.classList.add('active');
+      }
     }
   });
 }

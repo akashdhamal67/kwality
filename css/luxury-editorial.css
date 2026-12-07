@@ -548,26 +548,27 @@ a {
   background: none;
   border: none;
   cursor: pointer;
-  width: 32px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   position: relative;
   z-index: 1010;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .cinema-burger span {
   position: absolute;
-  left: 0;
-  width: 100%;
+  left: 6px;
+  width: 32px;
   height: 2px;
   background-color: var(--white);
   border-radius: 2px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cinema-burger span:nth-child(1) { top: 0; }
-.cinema-burger span:nth-child(2) { top: 10px; }
-.cinema-burger span:nth-child(3) { bottom: 0; }
+.cinema-burger span:nth-child(1) { top: 11px; }
+.cinema-burger span:nth-child(2) { top: 21px; }
+.cinema-burger span:nth-child(3) { top: 31px; }
 
 .cinema-burger.open span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
 .cinema-burger.open span:nth-child(2) { opacity: 0; }
@@ -577,8 +578,9 @@ a {
 .mobile-overlay-menu {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: rgba(10, 26, 58, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -599,8 +601,9 @@ a {
 }
 
 .mobile-overlay-header {
-  height: 72px;
-  padding: 0 24px;
+  min-height: 72px;
+  flex-shrink: 0;
+  padding: 0 var(--page-padding, 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2076,6 +2079,26 @@ textarea.salon-input {
   }
 }
 
+@media (max-width: 1280px) {
+  .brand-emblem-anchor,
+  .header-logo-link {
+    margin-right: 28px;
+  }
+
+  .cinema-nav-links {
+    gap: 16px;
+  }
+
+  .nav-anchor {
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 1140px) {
   :root {
     --page-padding: 32px;
@@ -2090,11 +2113,19 @@ textarea.salon-input {
     margin-right: 32px;
   }
 
-  .cinema-nav,
-  .lang-toggle,
-  .header-phone-box,
-  .btn-partner-cta {
+  .cinema-header .cinema-nav,
+  .cinema-header .lang-toggle,
+  .cinema-header .header-phone-box,
+  .cinema-header .btn-partner-cta {
     display: none !important;
+  }
+
+  .mobile-overlay-menu .mobile-cta-full {
+    display: inline-flex !important;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 13px;
   }
 
   .cinema-burger {
@@ -3791,8 +3822,8 @@ textarea.salon-input {
 .mobile-accordion-panel {
   display: none;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.5rem 0 1.25rem 1rem;
+  gap: 0.2rem;
+  padding: 0.25rem 0 1rem 1rem;
 }
 
 .mobile-accordion-item.active .mobile-accordion-panel {
@@ -3801,11 +3832,18 @@ textarea.salon-input {
 
 .mobile-accordion-panel a {
   color: var(--text-muted);
-  font-size: 0.9375rem;
+  font-size: 0.96rem;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  transition: color 0.2s ease;
 }
 
-.mobile-accordion-panel a:hover {
+.mobile-accordion-panel a:hover,
+.mobile-accordion-panel a.active-sub {
   color: var(--gold-400);
 }
 
@@ -7072,6 +7110,244 @@ a.contact-hq-value:hover {
 @media (max-width: 640px) {
   .contact-hq-grid,
   .contact-form-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE & TABLET RESPONSIVE POLISH (1024px -> 768px -> 375px)
+   ========================================================================== */
+
+.hero-stage {
+  min-height: 100svh;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tablet & Small Laptop Refinement (<= 1024px) */
+@media (max-width: 1024px) {
+  .about-kpi-grid {
+    gap: 16px;
+  }
+
+  .brands-portfolio-grid,
+  .about-pillars-grid {
+    gap: 22px;
+  }
+
+  .footer-top-row {
+    gap: 2.5rem;
+  }
+}
+
+/* Tablet Portrait & Mobile Landscape (<= 768px) */
+@media (max-width: 768px) {
+  /* Prevent mobile section collapse from tiny vw paddings */
+  .editorial-manifesto-section,
+  .product-exhibition-section,
+  .sensory-experience-section,
+  .collections-editorial-section,
+  .why-kwality-section,
+  .contact-salon-section,
+  .whats-new-section,
+  .our-range-section,
+  .our-reach-section,
+  .testimonials-section,
+  .play-win-section {
+    padding: 56px 0;
+  }
+
+  .about-kwality-section,
+  .careers-band-section {
+    padding: 40px 0;
+  }
+
+  .manifesto-prose-col {
+    padding-left: 0;
+  }
+
+  /* Keep Provenance mascot & speech bubble cleanly framed inside mobile card */
+  .manifesto-portrait-wrap {
+    padding-top: 18px;
+  }
+
+  .mascot-speech-bubble {
+    top: 2px;
+    right: 68px;
+    font-size: 12.5px;
+    padding: 7px 12px;
+    white-space: normal;
+    max-width: calc(100% - 84px);
+  }
+
+  /* Prevent Safari/iOS zoom on focused form inputs */
+  .contact-input,
+  .contact-select,
+  .contact-textarea,
+  .salon-input {
+    font-size: 16px;
+  }
+
+  /* Footer structured 2-column navigation on tablet/mobile */
+  .cinema-footer {
+    padding: 52px 0 32px;
+  }
+
+  .footer-top-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+
+  .footer-nav-columns {
+    grid-column: span 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 20px;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 0;
+    font-size: 0.85rem;
+  }
+
+  .footer-extra-links {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+}
+
+/* Large Mobile / Phablet -> Small Mobile (<= 640px covering 430px, 390px, 375px) */
+@media (max-width: 640px) {
+  .hero-stage {
+    min-height: 82svh;
+    padding-bottom: 44px;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
+
+  .about-subhero {
+    padding: 102px 0 34px;
+  }
+
+  .about-subhero-bg img {
+    object-position: 68% center;
+  }
+
+  .about-subhero-bg--event img {
+    object-position: center 22%;
+  }
+
+  .about-subhero-title {
+    font-size: clamp(2.05rem, 8.2vw, 2.55rem);
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+
+  .about-subhero-lead {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    margin-bottom: 20px;
+  }
+
+  .about-subnav-pills {
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .about-subnav-pill {
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .about-band {
+    padding: 48px 0;
+  }
+
+  .about-h2 {
+    font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+  }
+
+  .about-prose-stack p,
+  .about-lead-copy {
+    font-size: 0.96rem;
+    line-height: 1.68;
+    overflow-wrap: break-word;
+  }
+
+  .sensory-large-frame img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .milestones-history-list {
+    padding-left: 1.4rem;
+  }
+
+  .milestone-year-box::before {
+    left: -1.85rem;
+  }
+
+  .contact-submit-btn,
+  .hero-quiet-box .btn-hero-minimal {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+}
+
+/* Standard & Small Mobile Refinements (<= 430px / 390px / 375px) */
+@media (max-width: 480px) {
+  .mascot-speech-bubble {
+    top: 4px;
+    right: 60px;
+    font-size: 11.5px;
+    padding: 6px 10px;
+    max-width: 210px;
+  }
+
+  .mobile-overlay-body {
+    padding: 1.5rem 20px 2.5rem;
+  }
+
+  .mobile-nav-anchor,
+  .mobile-accordion-trigger {
+    font-size: 1.4rem;
+    min-height: 48px;
+    padding: 0.85rem 0;
+  }
+
+  .about-pillar-body,
+  .company-parentage-card,
+  .company-ops-card,
+  .facility-gap-card,
+  .careers-enquiry-card,
+  .careers-info-panel,
+  .contact-form-card {
+    padding: 22px 18px;
+  }
+
+  .about-frame-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-nav-columns {
     grid-template-columns: 1fr;
   }
 }
